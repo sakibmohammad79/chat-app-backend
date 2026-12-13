@@ -1,4 +1,3 @@
-import { Param } from "@prisma/client/runtime/client";
 import { emoji, z } from "zod";
 
 export const sendMessageSchema = z.object({
@@ -59,4 +58,4 @@ export const addReactionSchema = z.object({
 
 export type SendMessageInput = z.infer<typeof sendMessageSchema>["body"];
 export type getMessageQuery = z.infer<typeof getMessagesSchema>["query"];
-export type EditMessageInput = z.infer<typeof editMessageSchema>["body"]
+export type EditMessageInput = z.infer<typeof editMessageSchema>["body"];

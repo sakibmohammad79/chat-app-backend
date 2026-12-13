@@ -1,4 +1,3 @@
-import { Param } from "@prisma/client/runtime/client";
 import { z } from "zod";
 
 export const createConversationSchema = z.object({
