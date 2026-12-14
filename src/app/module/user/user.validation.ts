@@ -30,7 +30,7 @@ export const searchUserSchema = z.object({
 
 export const userIdParamSchema = z.object({
   params: z.object({
-    id: z.uuid("Invalid user ID"),
+    id: z.cuid("Invalid user ID"),
   }),
 });
 

@@ -74,9 +74,11 @@ export const registerMessageHandler = (socket: AuthSocket) => {
       //content validate
       if (!content?.trim()) {
         socket.emit("error", { message: "Message cannot be empty" });
+        return;
       }
       if (content.length > 2000) {
         socket.emit("error", { message: "Message too long" });
+        return;
       }
 
       // replyToId validate

@@ -79,4 +79,5 @@ app.use(globalErrorHandler);
 
 initSocket(httpServer);
 
+export { httpServer };
 export default app;

@@ -1,5 +1,6 @@
 import { prisma } from "../../../lib/prisma";
 import { ApiError } from "../../error/ApiError";
+import { getIO } from "../../socket/socket.instance";
 import type {
   EditMessageInput,
   getMessageQuery,
@@ -191,6 +192,12 @@ const sendMessageService = async (
     return message;
   });
 
+  try {
+    getIO().to(conversationId).emit("new_message", result);
+  } catch {
+    // Ignore if socket server is not initialized
+  }
+
   return result;
 };
 
@@ -225,6 +232,13 @@ const editMessageService = async (
     },
     select: messageSelect,
   });
+
+  try {
+    getIO().to(message.conversationId).emit("message_edited", update);
+  } catch {
+    // Ignore if socket server is not initialized
+  }
+
   return update;
 };
 
@@ -262,6 +276,16 @@ const deleteMessageService = async (messageId: string, userId: string) => {
     },
     select: messageSelect,
   });
+
+  try {
+    getIO().to(message.conversationId).emit("message_deleted", {
+      messageId,
+      conversationId: message.conversationId,
+    });
+  } catch {
+    // Ignore if socket server is not initialized
+  }
+
   return deleted;
 };
 
@@ -292,6 +316,16 @@ export const toggleReactionService = async (
     await prisma.messageReaction.delete({
       where: { userId_messageId_emoji: { userId, messageId, emoji } },
     });
+    try {
+      getIO().to(message.conversationId).emit("reaction_toggled", {
+        messageId,
+        action: "removed",
+        emoji,
+        userId,
+      });
+    } catch {
+      // Ignore if socket server is not initialized
+    }
     return { action: "removed", emoji };
   }
 
@@ -299,6 +333,17 @@ export const toggleReactionService = async (
   await prisma.messageReaction.create({
     data: { userId, messageId, emoji },
   });
+
+  try {
+    getIO().to(message.conversationId).emit("reaction_toggled", {
+      messageId,
+      action: "added",
+      emoji,
+      userId,
+    });
+  } catch {
+    // Ignore if socket server is not initialized
+  }
 
   return { action: "added", emoji };
 };

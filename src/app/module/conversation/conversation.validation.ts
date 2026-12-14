@@ -16,15 +16,15 @@ export const createGroupSchema = z.object({
       .max(50, "Group name must be at most 50 characters")
       .trim(),
     memberIds: z
-      .array(z.string().uuid("Invalid member ID"))
+      .array(z.string().cuid("Invalid member ID"))
       .min(2, "Group must have at least 2 other members")
-      .max(49, "Group can have at most 50 members"),
+      .max(49, "Group can have at most 49 members"),
   }),
 });
 
 export const updateGroupSchema = z.object({
   params: z.object({
-    id: z.string().uuid("Invalid conversation ID"),
+    id: z.string().cuid("Invalid conversation ID"),
   }),
   body: z.object({
     name: z
@@ -50,8 +50,8 @@ export const addMembersSchema = z.object({
 
 export const removeMemberSchema = z.object({
   params: z.object({
-    id: z.string().uuid("Invalid conversation ID"),
-    userId: z.string().uuid("Invalid user ID"),
+    id: z.string().cuid("Invalid conversation ID"),
+    userId: z.string().cuid("Invalid user ID"),
   }),
 });
 

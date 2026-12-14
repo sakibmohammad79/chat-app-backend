@@ -6,6 +6,7 @@ import {
   addMembersSchema,
   conversationIdParamSchema,
   createConversationSchema,
+  createGroupSchema,
   removeMemberSchema,
   updateGroupSchema,
 } from "./conversation.validation";
@@ -27,7 +28,11 @@ router.post(
   conversationController.createConversation,
 );
 
-router.post("/group", conversationController.createGroup);
+router.post(
+  "/group",
+  validate(createGroupSchema),
+  conversationController.createGroup,
+);
 
 router.get(
   "/:id",
