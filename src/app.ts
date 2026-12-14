@@ -17,6 +17,9 @@ dotenv.config();
 
 const app = express();
 
+// Trust first reverse proxy (Render/Vercel/Nginx) for accurate rate-limit IPs
+app.set("trust proxy", 1);
+
 // Security Middleware
 app.use(helmet());
 const httpServer = createServer(app);
